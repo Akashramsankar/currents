@@ -177,7 +177,7 @@
   .tile{
     position:absolute; width:var(--cell); height:var(--cell);
     display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-ui); font-size:1.9rem; font-weight:700; text-transform:uppercase;
+    font-family:var(--font-ui); font-size:var(--tile-font,1.9rem); font-weight:700; text-transform:uppercase;
     border-radius:var(--radius); background:var(--card); border:2px solid var(--rule); color:var(--ink);
     user-select:none; cursor:grab; will-change:transform;
     transition:transform .16s cubic-bezier(.2,.8,.2,1), background .2s, color .2s, opacity .3s, box-shadow .2s, border-color .2s;
@@ -1914,7 +1914,9 @@ const PUZZLES = [
 const DEFAULT_PATH = [[0,0],[0,1],[0,2],[0,3],[1,3],[1,2],[1,1],[1,0],[2,0]];
 let PATH = DEFAULT_PATH;
 
-const PITCH=78, CELL=70, SPAN=304, TOTAL=4*PITCH;
+// Board geometry. 70px tiles on a 78px pitch is the full size; sizeBoard()
+// scales it down on phones too narrow for the grid plus its edge arrows.
+let PITCH=78, CELL=70, SPAN=304, TOTAL=4*PITCH;
 /* Par = the true optimal solve (fewest moves, found by BFS in buildGrid) + this
    cushion, so beating Par is achievable: an optimal solve lands a few under. */
 const PAR_CUSHION=3;
@@ -1933,6 +1935,22 @@ let celebrationTimers=[];
 
 const $=id=>document.getElementById(id);
 const gridEl=$("grid"), overlay=$("overlay"), stage=$("stage");
+
+/* Fit the grid and its edge arrows to the screen: below ~390px wide the
+   full-size board ran off both edges, so scale tiles and gaps down together. */
+function sizeBoard(){
+  const pad=parseFloat(getComputedStyle(stage).paddingLeft)||30;
+  const room=Math.min(document.documentElement.clientWidth||innerWidth, 480)-32-2*pad;
+  const k=Math.max(.7, Math.min(1, room/304));
+  const gap=Math.max(5, Math.round(8*k));
+  CELL=Math.round(70*k); PITCH=CELL+gap; SPAN=4*PITCH-gap; TOTAL=4*PITCH;
+  const rs=document.documentElement.style;
+  rs.setProperty("--cell",CELL+"px"); rs.setProperty("--pitch",PITCH+"px");
+  rs.setProperty("--gap",gap+"px"); rs.setProperty("--span",SPAN+"px");
+  rs.setProperty("--tile-font",(1.9*Math.max(.82,k)).toFixed(2)+"rem");
+  overlay.setAttribute("viewBox",`0 0 ${SPAN} ${SPAN}`);
+}
+sizeBoard();
 
 /* ---------------- Puzzle selection (by date) ----------------
    Day 0 = puzzle #1 = 14 Jun 2026. dayNumber() is today's index; activeDay is
@@ -2331,7 +2349,7 @@ function resetBoard(){
 /* ---------------- Edge arrows ---------------- */
 function buildArrows(){
   [...stage.querySelectorAll(".arrow")].forEach(a=>a.remove());
-  const base=30; // stage padding
+  const base=parseFloat(getComputedStyle(stage).paddingLeft)||30; // stage padding
   const mk=(txt,x,y,fn,act)=>{
     const a=document.createElement("div");
     a.className="arrow"; a.textContent=txt; a.dataset.act=act;
