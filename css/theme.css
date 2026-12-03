@@ -1,0 +1,73 @@
+/* Currents on the workshop kit: its two colours, then the grid and the sparks.
+   Loaded after css/workshop.css, which carries everything shared.
+
+   Sparks: both tiles of a linked pair fill blue, and a yellow wire with an ink
+   outline crosses the gap between them, its arrow pointing the way the phrase
+   runs. A bridge (the last letter of one word to the first of the next) gets
+   the same wire in violet. */
+
+:root{ --game:#6E9BFF; --game-tint:#DDE7FF; --wire:#FFC83D; --bridge:#8B5CF6; }
+
+/* The maker's post lives on the Today page now */
+#newGameBanner{display:none!important;}
+
+/* Today hero: the clue and its blanks */
+.hero-body{flex-direction:column; align-items:stretch; gap:12px;}
+.cur-teaser{display:flex; flex-direction:column; gap:12px;}
+.cur-clue{margin:0; font-size:1.35rem; font-weight:600; line-height:1.25; color:var(--ink);}
+.cur-slots{display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap;}
+.cur-slots .w{display:inline-flex; gap:5px;}
+.cur-slots i{width:20px; height:28px; border-bottom:3px solid var(--ink);}
+.cur-slots .n{font-weight:700; white-space:nowrap; align-self:center;}
+.hero-facts{font-size:.95rem;}
+
+/* Clue card */
+.clue{font-family:var(--font-display); font-weight:700;}
+.blank{height:3px; background:var(--ink); width:18px;}
+.word.solved .blank{background:#2F9E5E;}
+.count{color:var(--ink); font-weight:700;}
+.clue-more{color:var(--ink); border-bottom:2px solid var(--ink); font-weight:700;}
+.easy-clue{background:var(--game-tint); border:2px solid var(--rule); color:var(--ink);}
+:root[data-theme="dark"] .easy-clue{background:var(--accent-soft);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .easy-clue{background:var(--accent-soft);} }
+
+/* Sparks stat: a yellow bolt beside the count */
+.stat.sparks .v{display:inline-flex; align-items:center; gap:4px;}
+.stat .bolt{width:20px; height:20px; fill:var(--wire); stroke:#17140F; stroke-width:1.8; stroke-linejoin:round;}
+.stat.par .v{color:var(--ink);}
+
+/* Grid */
+.stage{padding:26px;}
+#grid{background:transparent; overflow:hidden;}
+.tile{font-family:var(--font-display); font-weight:800; border:2px solid var(--rule); border-radius:11px;
+  background:var(--card); color:var(--ink); box-shadow:0 2px 0 var(--shadow-c);}
+:root[data-theme="dark"] .tile{border-color:#CFC7B8; box-shadow:0 2px 0 #000;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tile{border-color:#CFC7B8; box-shadow:0 2px 0 #000;} }
+.tile.sparked{background:var(--game); color:#17140F; border-color:#17140F;}
+.tile.in-path{background:var(--game); color:#17140F; border-color:#17140F; box-shadow:0 2px 0 var(--shadow-c);}
+.tile.hint-lane{border-color:var(--rule); box-shadow:inset 0 0 0 3px #FFC83D; animation:none;}
+.tile.won{background:#3DBE74!important; color:#17140F!important; border-color:#17140F!important;}
+
+/* Wires */
+.spark{stroke:none; filter:none; animation:none; opacity:1; marker-end:none;}
+.spark line{marker-end:none; stroke-linecap:round;}
+.spark .wire-edge{stroke:#17140F; stroke-width:16;}
+.spark .wire-core{stroke:var(--wire); stroke-width:11;}
+.spark.jump .wire-core{stroke:var(--bridge);}
+.spark .wire-arrow{fill:none; stroke:#17140F; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;}
+.spark.jump .wire-arrow{stroke:#FFFDF8;}
+.spark.fading{transition:opacity .5s; opacity:0;}
+.winline{filter:none;}
+
+.spark-key{display:flex; justify-content:center; flex-wrap:wrap; gap:6px 18px; font-size:.82rem; font-weight:700; color:var(--ink); margin-top:-6px;}
+.spark-key span{display:inline-flex; align-items:center; gap:6px;}
+.spark-key i{display:inline-block; width:26px; height:12px; border:2px solid #17140F; border-radius:6px; background:var(--wire);}
+.spark-key i.jump{background:var(--bridge);}
+
+/* Edge arrows */
+.arrow{border:1.5px solid color-mix(in srgb, var(--ink) 45%, transparent); background:transparent; color:var(--ink); font-weight:800;}
+.arrow:hover{background:var(--card);}
+
+.hint .jp, .rules .step .t .jp{color:var(--bridge);}
+:root[data-theme="dark"] .hint .jp, :root[data-theme="dark"] .rules .step .t .jp{color:#B9A0FF;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hint .jp, :root:not([data-theme="light"]) .rules .step .t .jp{color:#B9A0FF;} }
