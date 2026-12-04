@@ -71,3 +71,17 @@
 .hint .jp, .rules .step .t .jp{color:var(--bridge);}
 :root[data-theme="dark"] .hint .jp, :root[data-theme="dark"] .rules .step .t .jp{color:#B9A0FF;}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hint .jp, :root:not([data-theme="light"]) .rules .step .t .jp{color:#B9A0FF;} }
+
+/* Hint banner above the grid: the kit's card (it had a thin gold outline and gold text). Same rule as Typeset's. */
+.hint-banner{border:2px solid var(--rule); border-radius:12px; background:var(--card); color:var(--ink); font-weight:600;}
+.hint-banner.show{box-shadow:3px 3px 0 var(--shadow-c);}
+
+/* Blog card on the win screen: a kit card with game-colour tiles, not a hairline, a gradient and a blue glow */
+.win-blog{border:2px solid var(--rule); background:var(--card); box-shadow:3px 3px 0 var(--shadow-c);
+  transition:transform .08s ease, box-shadow .08s ease;}
+.win-blog:active{transform:translate(3px,3px); box-shadow:none;}
+.win-blog:focus-visible{outline:none; box-shadow:3px 3px 0 var(--shadow-c), 0 0 0 4px var(--game);}
+@media (hover:hover){ .win-blog:hover{box-shadow:3px 3px 0 var(--shadow-c);} }
+.wb-icon, .wb-arrow{background:var(--game); color:var(--on-game); border:2px solid var(--k-ink);}
+.wb-eyebrow{font-family:var(--font-label); letter-spacing:.08em; color:var(--ink-muted);}
+.wb-title{font-weight:800;}
