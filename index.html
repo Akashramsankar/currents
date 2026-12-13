@@ -363,28 +363,6 @@
     font-size:.82rem; font-weight:600; text-decoration:none; transition:border-color .15s, background .15s;}
   .win-game-link:hover{border-color:var(--ink); background:var(--hover);}
   .win-game-link svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
-  /* blog card in the win modal — sits right under the result so it's above the fold on phones */
-  .win-blog{
-    display:flex; align-items:center; gap:12px; min-height:56px; margin:12px 0 4px; padding:10px 12px;
-    border:1px solid var(--accent); border-radius:14px; text-align:left; text-decoration:none; color:var(--ink);
-    background:linear-gradient(135deg, var(--accent-soft), transparent 75%), var(--surface);
-    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-    transition:transform .12s ease, box-shadow .15s ease;
-  }
-  .win-blog:active{transform:scale(.98);}
-  .win-blog:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  @media (hover:hover){ .win-blog:hover{box-shadow:0 0 0 3px var(--accent-soft), 0 0 14px var(--spark-glow);} }
-  .wb-icon{flex:none; width:36px; height:36px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;
-    background:var(--accent-solid); color:#fff;}
-  .wb-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
-  .wb-eyebrow{font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink);}
-  .wb-title{font-family:var(--font-display); font-size:.95rem; font-weight:600; line-height:1.25; color:var(--ink);
-    display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
-  .wb-arrow{flex:none; width:32px; height:32px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center;
-    background:var(--accent-solid); color:#fff;}
-  .win-blog svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
-  .wb-icon svg{width:19px; height:19px;}
-  @media (max-width:340px){ .wb-icon{display:none;} }
   .arch-list{display:flex; flex-direction:column; gap:8px; margin-bottom:6px;}
   /* rows are <button>s, so these must outrank the .win button pill styles */
   .win .arch-row{display:flex; align-items:center; gap:12px; width:100%; text-align:left; margin:0;
@@ -549,51 +527,29 @@
 
   /* ==================== NEW GAME BANNER ==================== */
   .new-game-banner{
-    width:100%; max-width:420px; display:flex; align-items:stretch; gap:2px;
-    background:linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface);
-    border:1px solid var(--accent); border-radius:14px;
-    padding:4px; box-sizing:border-box; position:relative;
-    box-shadow:0 0 0 3px var(--accent-soft), 0 0 18px var(--spark-glow);
-    animation:ngb-glow 2.8s ease-in-out infinite;
-    transition:transform .18s ease;
-  }
-  .new-game-banner:hover{transform:translateY(-1px);}
-  @keyframes ngb-glow{
-    0%,100%{box-shadow:0 0 0 3px var(--accent-soft), 0 0 12px var(--spark-glow);}
-    50%{box-shadow:0 0 0 4px var(--accent-soft), 0 0 26px var(--spark-glow);}
+    width:100%; max-width:420px; display:flex; align-items:center; gap:4px;
+    background:var(--surface); border:1px solid var(--rule); border-radius:12px;
+    padding:4px 4px 4px 12px; box-sizing:border-box;
   }
   .new-game-banner[hidden]{display:none;}
   .ngb-link{
-    flex:1; min-width:0; display:flex; align-items:center; gap:12px;
-    color:var(--ink-soft); text-decoration:none; padding:8px 6px 8px 8px; border-radius:10px;
+    flex:1; min-width:0; display:flex; align-items:center; gap:10px;
+    color:var(--ink-soft); text-decoration:none; font-size:.85rem; line-height:1.3; padding:6px 0;
   }
-  .ngb-link:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  .ngb-icon{
-    flex:none; width:38px; height:38px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center;
-    background:var(--accent-solid); color:#fff; box-shadow:0 0 12px var(--spark-glow);
+  .ngb-link b{color:var(--ink); font-weight:700;}
+  .ngb-link:hover .ngb-text{text-decoration:underline; text-underline-offset:2px;}
+  .ngb-tag{
+    flex:none; font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:3px 8px;
   }
-  .ngb-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
-  .ngb-eyebrow{font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink);}
-  .ngb-title{font-family:var(--font-display); font-size:1rem; font-weight:600; line-height:1.2; color:var(--ink);}
-  .ngb-link:hover .ngb-title{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px;}
-  .ngb-cta{
-    flex:none; display:inline-flex; align-items:center; gap:4px;
-    font-size:.78rem; font-weight:700; color:#fff; background:var(--accent-solid);
-    border-radius:999px; padding:8px 12px 8px 14px; white-space:nowrap;
-    transition:background .15s ease, box-shadow .15s ease;
-  }
-  .ngb-link:hover .ngb-cta{box-shadow:0 0 0 3px var(--accent-soft), 0 0 14px var(--spark-glow);}
-  .ngb-cta svg{transition:transform .18s ease;}
-  .ngb-link:hover .ngb-cta svg{transform:translateX(3px);}
+  .ngb-text{flex:1; min-width:0;}
   .ngb-link svg,.ngb-close svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none;}
-  .ngb-icon svg{width:20px; height:20px;}
+  .ngb-link svg{color:var(--accent-ink);}
   .ngb-close{
-    flex:none; width:26px; border:none; background:transparent; color:var(--ink-faint);
-    border-radius:8px; cursor:pointer; display:inline-flex; align-items:flex-start; justify-content:center; padding-top:6px;
+    flex:none; width:32px; height:32px; border:none; background:transparent; color:var(--ink-muted);
+    border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
   }
-  .ngb-close svg{width:13px; height:13px;}
   .ngb-close:hover{background:var(--surface-2); color:var(--ink);}
-  @media (max-width:360px){ .ngb-icon{display:none;} }
 </style>
 <link rel="stylesheet" href="css/workshop.css" />
 <link rel="stylesheet" href="css/theme.css" />
@@ -639,19 +595,16 @@
   </header>
 
   <div class="new-game-banner" id="newGameBanner">
-    <a class="ngb-link" href="https://sardrafts.substack.com/" target="_blank" rel="noopener" aria-label="Read the new blog post: two clues for every Currents answer">
-      <span class="ngb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-      <span class="ngb-text">
-        <span class="ngb-eyebrow">New post · from the maker</span>
-        <span class="ngb-title">Two clues for every answer: the word half of Currents</span>
-      </span>
-      <span class="ngb-cta">Read it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+    <a class="ngb-link" href="https://akashramsankar.github.io/fulcrum/" target="_blank" rel="noopener">
+      <span class="ngb-tag">New</span>
+      <span class="ngb-text">Try <b>Fulcrum</b>, our new daily word balance puzzle</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
     </a>
-    <button class="ngb-close" type="button" aria-label="Dismiss blog banner" title="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="ngb-close" type="button" aria-label="Dismiss Fulcrum banner" title="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <script>
     (function(){
-      var b=document.getElementById('newGameBanner'), K='blog_banner_dismissed_2';
+      var b=document.getElementById('newGameBanner'), K='fulcrum_banner_dismissed';
       try{ if(localStorage.getItem(K)) b.hidden=true; }catch(e){}
       b.querySelector('.ngb-close').addEventListener('click',function(){ b.hidden=true; try{localStorage.setItem(K,'1');}catch(e){} });
     })();
@@ -847,14 +800,6 @@
       <div class="grade" id="grade"></div>
       <div class="score" id="winScore"></div>
       <div class="breakdown" id="breakdown"></div>
-      <a class="win-blog" href="https://sardrafts.substack.com/" target="_blank" rel="noopener" aria-label="Read the blog from the maker of Currents">
-        <span class="wb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-        <span class="wb-text">
-          <span class="wb-eyebrow">Solved it? Read the story</span>
-          <span class="wb-title">Two clues for every answer: the word half of Currents</span>
-        </span>
-        <span class="wb-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-      </a>
       <div class="winstats" id="winStats">
         <div class="srow">
           <div class="scell"><b id="stPlayed">0</b><span>Played</span></div>
@@ -950,12 +895,6 @@
         <button class="k-btn primary" id="readyStart" type="button">Play</button>
         <div class="hero-note" id="readyText"></div>
       </section>
-
-      <a class="today-extra" href="https://sardrafts.substack.com/" target="_blank" rel="noopener">
-        <span class="te-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg></span>
-        <span class="te-body"><span class="te-title">From the maker</span><span class="te-desc">Two clues for every answer: the word half of Currents</span></span>
-        <svg class="te-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
 
       <div class="today-streak">
         <span class="streak-pill" id="tdStreak"></span>
