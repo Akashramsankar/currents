@@ -2504,6 +2504,9 @@ function winGame(cells){
   if(activeDay===dayNumber()){   // only the live day affects streak/stats and the leaderboard
     recordWin(moves-par);
     lbLockResult(activeDay);
+    // today's report card takes the same locked result the leaderboard posts
+    const e=lbLockedEntry(activeDay);
+    if(window.WorkshopGames) WorkshopGames.record("currents",{golf:e.s-e.p, label:gradeFor(e.s-e.p)[0]});
   }
   saveState();
   animateWin(cells);
